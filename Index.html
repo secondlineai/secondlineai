@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Line AI — AI Receptionist & Growth Systems for Contractors</title>
+<meta name="description" content="We install an AI receptionist that answers every call 24/7, books the job, and builds your reputation automatically. Never miss a call or lead again.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080b0f;
+  --deep: #0d1117;
+  --dark: #131a1f;
+  --panel: #18221a;
+  --surface: #1d2820;
+  --gold: #c9a84c;
+  --gold-light: #e2c97e;
+  --gold-dim: #7a6230;
+  --emerald: #2d6a4f;
+  --emerald-bright: #4a9e74;
+  --emerald-light: #52b788;
+  --cream: #e8dcc8;
+  --fog: #8a9a8e;
+  --muted: #4a5a4e;
+  --text: #c4cfc6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(8,11,15,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.nav-cta {
+  display: inline-block;
+  padding: 10px 24px;
+  background: var(--emerald);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(45,106,79,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(201,168,76,0.06) 0%, transparent 60%);
+}
+.hero-overline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(52px, 10vw, 96px);
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 32px;
+  position: relative;
+}
+.hero h1 .line-green { color: var(--emerald-light); font-style: italic; }
+.hero h1 .line-gold { color: var(--gold); font-style: italic; }
+.hero-sub {
+  max-width: 520px;
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--fog);
+  line-height: 1.7;
+  margin-bottom: 44px;
+  position: relative;
+}
+.btn-primary {
+  display: inline-block;
+  padding: 18px 48px;
+  background: var(--emerald);
+  color: white;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.25s;
+}
+.btn-outline {
+  display: inline-block;
+  padding: 18px 48px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.25s;
+}
+.hero-trust {
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  position: relative;
+}
+.ticker-wrap {
+  background: var(--panel);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  padding: 14px 0;
+  overflow: hidden;
+}
+.ticker {
+  display: flex;
+  white-space: nowrap;
+  animation: ticker 30s linear infinite;
+}
+.ticker-item {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0 48px;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+section { padding: 100px 24px; }
+.container { max-width: 900px; margin: 0 auto; }
+.container-wide { max-width: 1100px; margin: 0 auto; }
+.label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: block;
+}
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(36px, 7vw, 64px);
+  line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+h2 .accent-green { color: var(--emerald-light); font-style: italic; }
+h2 .accent-gold { color: var(--gold); font-style: italic; }
+.problem { background: var(--deep); }
+.problem-cards { display: flex; flex-direction: column; gap: 2px; margin-top: 48px; }
+.problem-card {
+  background: var(--dark);
+  border: 1px solid rgba(201,168,76,0.08);
+  padding: 32px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.problem-card::after {
+  content: attr(data-num);
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 80px;
+  font-weight: 700;
+  color: rgba(201,168,76,0.07);
+  line-height: 1;
+}
+.problem-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 8px;
+}
+.problem-card p { font-size: 15px; color: var(--fog); line-height: 1.7; max-width: 500px; }
+.solution { background: var(--black); }
+.solution-list { margin-top: 48px; display: flex; flex-direction: column; }
+.solution-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+.check {
+  width: 36px;
+  height: 36px;
+  background: var(--emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: white;
+  font-size: 16px;
+}
+.solution-item h3 { font-size: 17px; font-weight: 600; color: white; margin-bottom: 4px; }
+.solution-item p { font-size: 14px; color: var(--fog); line-height: 1.6; }
+.stats { background: var(--panel); }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: rgba(201,168,76,0.08);
+}
+.stat-box { background: var(--panel); padding: 48px 32px; text-align: center; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--emerald-light);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-num.gold { color: var(--gold); }
+.stat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.stat-desc { font-size: 13px; color: var(--fog); line-height: 1.6; }
+</style>.demo-section { background: var(--deep); }
+.demo-box {
+  background: var(--surface);
+  border: 1px solid rgba(82,183,136,0.2);
+  padding: 48px 40px;
+  text-align: center;
+  position: relative;
+  margin-top: 48px;
+}
+.demo-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--emerald-light), transparent);
+}
+.demo-box h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.demo-box p { font-size: 15px; color: var(--fog); margin-bottom: 32px; }
+.demo-phone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(45,106,79,0.2);
+  border: 1px solid var(--emerald);
+  padding: 16px 32px;
+  margin-bottom: 24px;
+}
+.pulse {
+  width: 10px; height: 10px;
+  background: var(--emerald-light);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.demo-phone-badge span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--emerald-light);
+}
+.services { background: var(--black); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2px; margin-top: 48px;
+}
+.service-card { background: var(--dark); padding: 40px 32px; }
+.service-icon {
+  width: 52px; height: 52px;
+  background: var(--emerald);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px; font-size: 22px;
+}
+.service-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: white; margin-bottom: 12px;
+}
+.service-card p { font-size: 14px; color: var(--fog); line-height: 1.7; }
+.roi { background: var(--deep); }
+.roi-box {
+  background: var(--dark);
+  border: 1px solid rgba(201,168,76,0.12);
+  padding: 48px 40px; margin-top: 48px;
+}
+.roi-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px; display: block;
+}
+.roi-value-display {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; color: var(--cream);
+  display: block; margin-bottom: 8px;
+}
+input[type="range"] {
+  width: 100%; height: 2px;
+  background: rgba(201,168,76,0.2);
+  outline: none; border: none;
+  appearance: none; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none; width: 20px; height: 20px;
+  background: var(--gold); cursor: pointer;
+}
+.roi-results {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px; background: rgba(201,168,76,0.06);
+  margin: 32px 0;
+}
+.roi-result { background: var(--dark); padding: 32px; border-left: 2px solid var(--emerald); }
+.roi-result:last-child { border-left-color: var(--gold); }
+.roi-result-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--fog); margin-bottom: 8px;
+}
+.roi-result-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px; font-weight: 400;
+  color: var(--cream); line-height: 1; margin-bottom: 4px;
+}
+.roi-result-sub { font-size: 12px; color: var(--muted); }
+.pricing { background: var(--black); }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2px; margin-top: 48px;
+}
+.pricing-card { background: var(--dark); padding: 48px 36px; position: relative; }
+.pricing-card.featured { background: var(--panel); border: 1px solid rgba(201,168,76,0.25); }
+.pricing-card.featured::before {
+  content: 'MOST POPULAR';
+  position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px; font-weight: 700; letter-spacing: 2px; padding: 5px 16px;
+}
+.pricing-tier {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--emerald-light); margin-bottom: 8px;
+}
+.pricing-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px; font-weight: 300;
+  color: var(--cream); margin-bottom: 8px;
+}
+.pricing-tagline { font-size: 13px; color: var(--fog); margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(201,168,76,0.1); }
+.pricing-features { list-style: none; margin-bottom: 40px; }
+.pricing-features li {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 0; font-size: 14px; color: var(--text);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.pricing-features li::before { content: '◆'; color: var(--emerald-light); font-size: 8px; margin-top: 5px; flex-shrink: 0; }
+.pricing-note { text-align: center; margin-top: 32px; font-size: 13px; color: var(--muted); font-style: italic; }
+.serve { background: var(--deep); }
+.serve-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 2px; margin-top: 48px;
+}
+.serve-item {
+  background: var(--dark); padding: 28px 20px; text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold);
+}
+.cta-section { background: var(--panel); text-align: center; }
+.cta-section p { font-size: 16px; color: var(--fog); max-width: 480px; margin: 0 auto 40px; }
+.cta-small { margin-top: 16px; font-size: 12px; color: var(--muted); }
+.area { background: var(--black); text-align: center; }
+.area p { font-size: 16px; color: var(--fog); max-width: 520px; margin: 0 auto 40px; }
+.area-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.area-tag {
+  padding: 10px 20px; border: 1px solid rgba(201,168,76,0.2);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--fog);
+}
+.area-tag.highlight { border-color: var(--gold); color: var(--gold-light); }
+footer { background: var(--deep); border-top: 1px solid rgba(201,168,76,0.1); padding: 64px 40px 32px; }
+.footer-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-bottom: 48px; }
+.footer-brand .logo { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.footer-brand .tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: var(--fog); margin-bottom: 16px; }
+.footer-contact h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+.footer-contact a { display: block; color: var(--fog); text-decoration: none; font-size: 15px; margin-bottom: 12px; }
+.footer-contact .book-link { color: var(--emerald-light); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 17px; }
+.footer-bottom { max-width: 900px; margin: 0 auto; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.04); font-size: 12px; color: var(--muted); text-align: center; }
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  section { padding: 72px 20px; }
+  .roi-results { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Second Line AI</div>
+  <a href="https://cal.com/secondlineai/15min" target="_blank" class="nav-cta">Book Free Call</a>
+</nav>
+<section class="hero">
+  <div class="hero-overline">AI Receptionist &amp; Growth Systems</div>
+  <h1>
+    Never Miss<br>
+    <span class="line-green">A Call.</span><br>
+    Never Lose<br>
+    <span class="line-gold">A Lead.</span>
+  </h1>
+  <p class="hero-sub">We install an AI receptionist that answers every call 24/7, books the job, and builds your reputation automatically — so you never leave money on the table again.</p>
+  <a href="https://cal.com/secondlineai/15min" target="_blank" class="btn-primary">Book Your Free 15-Min Call</a>
+  <p class="hero-trust">No contracts. No tech headaches. Results in 30 days.</p>
+</section>
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">HVAC &nbsp;◆&nbsp; PLUMBING &nbsp;◆&nbsp; ROOFING &nbsp;◆&nbsp; ELECTRICAL &nbsp;◆&nbsp; LANDSCAPING &nbsp;&nbsp;&nbsp;&nbsp; SERVING LOUISIANA &amp; BEYOND &nbsp;◆&nbsp; DONE FOR YOU &nbsp;◆&nbsp; 24/7 AI ANSWERING &nbsp;◆&nbsp; NEVER MISS A CALL &nbsp;&nbsp;&nbsp;&nbsp; HVAC &nbsp;◆&nbsp; PLUMBING &nbsp;◆&nbsp; ROOFING &nbsp;◆&nbsp; ELECTRICAL &nbsp;◆&nbsp; LANDSCAPING &nbsp;&nbsp;&nbsp;&nbsp; SERVING LOUISIANA &amp; BEYOND &nbsp;◆&nbsp; DONE FOR YOU &nbsp;◆&nbsp; 24/7 AI ANSWERING &nbsp;◆&nbsp; NEVER MISS A CALL</span>
+  </div>
+</div>
+<section class="problem">
+  <div class="container">
+    <span class="label fade-up">The Problem</span>
+    <h2 class="fade-up">Every Missed Call Is a<br><span class="accent-green">Job You Didn't Book</span></h2>
+    <div class="problem-cards">
+      <div class="problem-card fade-up" data-num="01"><h3>Calls Go to Voicemail</h3><p>You're on a job. The phone rings. Nobody answers. That customer calls your competitor and books with them instead.</p></div>
+      <div class="problem-card fade-up" data-num="02"><h3>After-Hours = Lost Revenue</h3><p>Emergency calls at 9pm go unanswered. Those are your highest-value jobs — and they're walking out the door every night.</p></div>
+      <div class="problem-card fade-up" data-num="03"><h3>Weak Online Reputation</h3><p>Low reviews mean low Google ranking. Customers don't call who they can't find. Your competitors are outranking you right now.</p></div>
+    </div>
+  </div>
+</section>
+<section class="solution">
+  <div class="container">
+    <span class="label fade-up">The Solution</span>
+    <h2 class="fade-up">Your Business,<br><span class="accent-green">Always On.</span></h2>
+    <div class="solution-list">
+      <div class="solution-item fade-up"><div class="check">✓</div><div><h3>AI Answers Every Call — 24/7</h3><p>Never goes to voicemail. Greets callers professionally, qualifies the lead, and books the appointment automatically.</p></div></div>
+      <div class="solution-item fade-up"><div class="check">✓</div><div><h3>Automatic Review Generation</h3><p>After every job, your system follows up and drives 5-star Google reviews on autopilot. More reviews = more calls.</p></div></div>
+      <div class="solution-item fade-up"><div class="check">✓</div><div><h3>Google Business Profile Optimization</h3><p>We build and optimize your profile so you rank higher locally and customers find you first — not your competitor.</p></div></div>
+      <div class="solution-item fade-up"><div class="check">✓</div><div><h3>Done For You — We Handle Everything</h3><p>No tech skills needed. We set it up, run it, and manage it. You just show up to the jobs.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-box fade-up"><div class="stat-num">30%</div><div class="stat-label">More Booked Jobs</div><div class="stat-desc">The average contractor picks up 30–40% more booked calls in their first 30 days.</div></div>
+      <div class="stat-box fade-up"><div class="stat-num gold">$0</div><div class="stat-label">Missed Calls After Setup</div><div class="stat-desc">Your AI receptionist never takes a day off, never calls in sick, and never puts a customer on hold.</div></div>
+      <div class="stat-box fade-up"><div class="stat-num">24/7</div><div class="stat-label">Always Answering</div><div class="stat-desc">Nights, weekends, holidays. Every call gets a professional response and a booking opportunity.</div></div>
+    </div>
+  </div>
+</section><section class="demo-section">
+  <div class="container">
+    <span class="label fade-up">Live Demo</span>
+    <h2 class="fade-up">Hear <span class="accent-green">Fiona</span> In Action</h2>
+    <p class="fade-up" style="color:var(--fog); max-width:540px; font-size:16px;">This is your AI receptionist. Click below and talk to Fiona — exactly what your customers will hear when they call your business.</p>
+    <div class="demo-box fade-up">
+      <div class="demo-phone-badge">
+        <div class="pulse"></div>
+        <span>Live AI Receptionist — Click to Call</span>
+      </div>
+      <div id="retell-widget-container">
+        <div id="retell-placeholder" style="text-align:center;">
+          <button onclick="startRetellDemo()" style="display:inline-block;padding:18px 40px;background:var(--emerald);color:white;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;">
+            📞 &nbsp;Talk to Fiona Now
+          </button>
+        </div>
+      </div>
+      <p style="margin-top:20px;font-size:13px;color:var(--muted);"><strong style="color:var(--gold);">What to say:</strong> "Hi, I need to schedule an AC tune-up" or "I have a pipe leak, can someone come out today?"</p>
+    </div>
+    <div style="background:var(--dark);border:1px solid rgba(201,168,76,0.1);padding:28px 32px;margin-top:2px;text-align:center;">
+      <p style="font-size:14px;color:var(--fog);">Rather hear it over the phone? Call <a href="tel:2253089849" style="color:var(--emerald-light);text-decoration:none;">225-308-9849</a> to hear a demo in real time.</p>
+    </div>
+  </div>
+</section>
+<section class="services">
+  <div class="container">
+    <span class="label fade-up">What We Do</span>
+    <h2 class="fade-up">Everything You Need to<br><span class="accent-green">Grow &amp; Win</span></h2>
+    <div class="services-grid">
+      <div class="service-card fade-up"><div class="service-icon">📞</div><h3>AI Receptionist</h3><p>Answers every call, qualifies the lead, books the job. Works 24/7 without breaks, vacations, or mistakes.</p></div>
+      <div class="service-card fade-up"><div class="service-icon">⭐</div><h3>Reputation Management</h3><p>Automated review requests after every job. Respond to reviews. Build a 5-star presence that sells for you.</p></div>
+      <div class="service-card fade-up"><div class="service-icon">🔍</div><h3>Google Profile Optimization</h3><p>Fully optimized GBP so you rank in the local 3-pack. More visibility means more inbound calls — free.</p></div>
+      <div class="service-card fade-up"><div class="service-icon">📈</div><h3>AI Visibility</h3><p>Get your business recommended by AI assistants like ChatGPT and Google AI. The new SEO — and we set it up for you.</p></div>
+    </div>
+  </div>
+</section>
+<section class="roi">
+  <div class="container">
+    <span class="label fade-up">ROI Calculator</span>
+    <h2 class="fade-up">See Exactly How Much<br><span class="accent-gold">You're Losing</span></h2>
+    <p class="fade-up" style="color:var(--fog);max-width:500px;">Every missed call is a missed job. Enter how many calls slip through daily and see what it's costing you.</p>
+    <div class="roi-box fade-up">
+      <div style="margin-bottom:28px;">
+        <span class="roi-label">Missed Calls Per Day</span>
+        <span class="roi-value-display" id="calls-display">3 calls/day</span>
+        <input type="range" min="1" max="20" value="3" id="calls-slider" oninput="updateROI()">
+      </div>
+      <div style="margin-bottom:28px;">
+        <span class="roi-label">Average Job Value</span>
+        <span class="roi-value-display" id="value-display">$700</span>
+        <input type="range" min="200" max="3000" value="700" step="50" id="value-slider" oninput="updateROI()">
+      </div>
+      <div class="roi-results">
+        <div class="roi-result"><div class="roi-result-label">Lost Revenue Per Month</div><div class="roi-result-num" id="monthly-loss">$32,760</div><div class="roi-result-sub">jobs you didn't book this month</div></div>
+        <div class="roi-result"><div class="roi-result-label">Lost Revenue Per Year</div><div class="roi-result-num" id="yearly-loss">$393,120</div><div class="roi-result-sub">walking out the door annually</div></div>
+      </div>
+      <div style="text-align:center;">
+        <a href="https://cal.com/secondlineai/15min" target="_blank" class="btn-primary">Stop the Bleeding — Book a Free Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pricing">
+  <div class="container-wide">
+    <div style="text-align:center;max-width:600px;margin:0 auto;">
+      <span class="label fade-up">Our Packages</span>
+      <h2 class="fade-up">Choose Your <span class="accent-green">Level of Domination</span></h2>
+      <p class="fade-up" style="color:var(--fog);font-size:15px;margin-bottom:48px;">Every package is fully done for you. No tech required. Book a call and we'll match you to the right fit.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card fade-up">
+        <div class="pricing-tier">Starter</div>
+        <h3>The Levee</h3>
+        <p class="pricing-tagline">Stop the leaks. Plug every gap in your business.</p>
+        <ul class="pricing-features">
+          <li>AI Receptionist — 24/7 call answering</li>
+          <li>Live call booking &amp; lead qualification</li>
+          <li>Google Business Profile optimization</li>
+          <li>Local search ranking boost</li>
+          <li>Call reporting dashboard</li>
+          <li>Full setup &amp; onboarding included</li>
+        </ul>
+        <a href="https://cal.com/secondlineai/15min" target="_blank" class="btn-outline" style="display:block;text-align:center;">Get Started</a>
+      </div>
+      <div class="pricing-card featured fade-up">
+        <div class="pricing-tier">Most Popular</div>
+        <h3>The Redstick</h3>
+        <p class="pricing-tagline">Grow your business. Own your local market.</p>
+        <ul class="pricing-features">
+          <li>Everything in The Levee</li>
+          <li>Reputation Management system</li>
+          <li>Automated review requests after jobs</li>
+          <li>Review response management</li>
+          <li>Weekly Google profile updates &amp; posts</li>
+          <li>Monthly performance report</li>
+          <li>Priority onboarding support</li>
+        </ul>
+        <a href="https://cal.com/secondlineai/15min" target="_blank" class="btn-primary" style="display:block;text-align:center;">Get Started</a>
+      </div>
+      <div class="pricing-card fade-up">
+        <div class="pricing-tier">Full Domination</div>
+        <h3>The Capital</h3>
+        <p class="pricing-tagline">Total market control. Done for you completely.</p>
+        <ul class="pricing-features">
+          <li>Everything in The Redstick</li>
+          <li>AI Visibility — rank in ChatGPT &amp; Google AI</li>
+          <li>Lead follow-up automation</li>
+          <li>Competitor monitoring &amp; alerts</li>
+          <li>Quarterly strategy call with Brandon</li>
+          <li>Same-day priority support</li>
+          <li>Custom growth roadmap</li>
+        </ul>
+        <a href="https://cal.com/secondlineai/15min" target="_blank" class="btn-outline" style="display:block;text-align:center;">Get Started</a>
+      </div>
+    </div>
+    <p class="pricing-note fade-up">All packages include a one-time setup fee. Pricing revealed on your discovery call.</p>
+  </div>
+</section><section class="serve">
+  <div class="container">
+    <span class="label fade-up" style="text-align:center;display:block;">Who We Serve</span>
+    <h2 class="fade-up" style="text-align:center;">Built for <span class="accent-green">Home Service Contractors</span></h2>
+    <p class="fade-up" style="text-align:center;color:var(--fog);max-width:520px;margin:0 auto 48px;">We specialize in one industry. That means our systems are built specifically for how your business works — not a generic tool bolted on.</p>
+    <div class="serve-grid">
+      <div class="serve-item">HVAC</div>
+      <div class="serve-item">Plumbing</div>
+      <div class="serve-item">Roofing</div>
+      <div class="serve-item">Electrical</div>
+      <div class="serve-item">Landscaping</div>
+    </div>
+  </div>
+</section>
+<section class="cta-section">
+  <div class="container">
+    <span class="label fade-up" style="display:block;">Ready?</span>
+    <h2 class="fade-up">Ready to <span class="accent-green">Stop Losing Jobs</span><br>to Voicemail?</h2>
+    <p class="fade-up">Book a free 15-minute call. We'll show you exactly how many calls you're losing and what it's costing you.</p>
+    <a href="https://cal.com/secondlineai/15min" target="_blank" class="btn-primary fade-up">Book Your Free Call Now</a>
+    <p class="cta-small fade-up">No pressure. No obligation. Just answers.</p>
+  </div>
+</section>
+<section class="area">
+  <div class="container">
+    <span class="label fade-up" style="display:block;">Service Area</span>
+    <h2 class="fade-up">Proudly <span class="accent-green">Louisiana Born</span></h2>
+    <p class="fade-up">Second Line AI is based in Baton Rouge, LA — built by locals, for local businesses. We serve contractors across the entire region.</p>
+    <div class="area-tags fade-up">
+      <span class="area-tag highlight">Baton Rouge</span>
+      <span class="area-tag">Denham Springs</span>
+      <span class="area-tag">Zachary</span>
+      <span class="area-tag">Prairieville</span>
+      <span class="area-tag">Central</span>
+      <span class="area-tag">Ascension Parish</span>
+      <span class="area-tag">Gonzales</span>
+      <span class="area-tag">Baker</span>
+      <span class="area-tag">Lafayette</span>
+      <span class="area-tag">Lake Charles</span>
+      <span class="area-tag">New Orleans</span>
+      <span class="area-tag highlight">&amp; Beyond</span>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Second Line AI</div>
+      <div class="tagline">Never Miss A Call Or Lead Again</div>
+      <div style="font-size:13px;color:var(--muted);">📍 Baton Rouge, Louisiana</div>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <a href="tel:2253089849">225-308-9849</a>
+      <a href="mailto:brandon@secondlineai.co.site">brandon@secondlineai.co.site</a>
+      <a href="https://cal.com/secondlineai/15min" target="_blank" class="book-link">Book a Free Call →</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Second Line AI · Baton Rouge, Louisiana · All Rights Reserved
+  </div>
+</footer>
+<script>
+function updateROI() {
+  const calls = parseInt(document.getElementById('calls-slider').value);
+  const value = parseInt(document.getElementById('value-slider').value);
+  const monthly = Math.round(calls * 0.60 * value * 26);
+  const yearly = monthly * 12;
+  document.getElementById('calls-display').textContent = calls + ' calls/day';
+  document.getElementById('value-display').textContent = '$' + value.toLocaleString();
+  document.getElementById('monthly-loss').textContent = '$' + monthly.toLocaleString();
+  document.getElementById('yearly-loss').textContent = '$' + yearly.toLocaleString();
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+function startRetellDemo() {
+  const agentId = 'YOUR_RETELL_AGENT_ID';
+  if (agentId === 'YOUR_RETELL_AGENT_ID') {
+    document.getElementById('retell-placeholder').innerHTML = `
+      <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:24px;max-width:480px;margin:0 auto;">
+        <p style="color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;">DEMO COMING SOON</p>
+        <p style="color:var(--fog);font-size:13px;line-height:1.8;">Call <a href="tel:2253089849" style="color:var(--emerald-light);">225-308-9849</a> to hear Fiona live right now.</p>
+      </div>`;
+    return;
+  }
+  const script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/gh/retell-ai/retell-web-js-sdk@latest/dist/index.js';
+  script.onload = () => {
+    const client = new window.RetellWebClient();
+    client.startCall({ agentId: agentId });
+  };
+  document.head.appendChild(script);
+}
+</script>
+</body>
+</html>
